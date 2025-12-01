@@ -13,7 +13,7 @@ const textoCripto = document.getElementById('textoCripto');
 let votoAtual = '';
 let aguardandoVoltar = false;
 
-// 🗳️ Candidatos válidos
+
 const candidatos = {
   '13': { nome: 'Luiz Inácio Lula Molusco Presidente', foto: 'img/candidato13.png' },
   '22': { nome: 'Jair Messias Bolsa de Nabo Presidente', foto: 'img/candidato22.png' }
@@ -44,7 +44,7 @@ function atualizarTela() {
   }
 }
 
-/* Limpa o voto e volta ao estado inicial */
+
 function limparVoto() {
   votoAtual = '';
   numeros.forEach(n => n.textContent = '');
@@ -52,7 +52,7 @@ function limparVoto() {
   imgCandidato.style.display = 'none';
 }
 
-/* Mostra a tela de confirmação */
+
 function mostrarTelaFim(hash, encrypted) {
   textoHash.textContent = `HASH: ${hash}`;
   textoCripto.textContent = `CRIPTOGRAFADO (base64): ${encrypted}`;
@@ -61,46 +61,46 @@ function mostrarTelaFim(hash, encrypted) {
   aguardandoVoltar = true;
 }
 
-/* Volta da tela FIM para a votação */
+
 function voltarTelaVotacao() {
   telaFim.style.display = 'none';
   telaVotacao.style.display = 'flex';
-  telaVotacao.offsetHeight; // força reflow para evitar bug visual
+  telaVotacao.offsetHeight; 
   limparVoto();
   aguardandoVoltar = false;
 }
 
 if (somConfirma) somConfirma.volume = 0.9;
 
-/* Captura o teclado físico */
+
 document.addEventListener('keydown', async (e) => {
   if (aguardandoVoltar) {
     voltarTelaVotacao();
     return;
   }
 
-  // Digitar números
+ 
   if (e.key >= '0' && e.key <= '9' && votoAtual.length < 2) {
     votoAtual += e.key;
     atualizarTela();
     return;
   }
 
-  // Corrigir (Backspace)
+  
   if (e.key === 'Backspace') {
     e.preventDefault();
     limparVoto();
     return;
   }
 
-  // Branco (tecla B)
+ 
   if (e.key.toLowerCase() === 'b') {
     votoAtual = 'BR';
     atualizarTela();
     return;
   }
 
-  // Confirmar (Enter)
+ 
   if (e.key === 'Enter') {
     if (votoAtual === '') {
       alert('Número inválido');
@@ -132,7 +132,7 @@ document.addEventListener('keydown', async (e) => {
       const data = await response.json();
       mostrarTelaFim(data.hash, data.encrypted);
     } catch (err) {
-      console.error('❌ Erro ao enviar voto:', err);
+      console.error(' Erro ao enviar voto:', err);
       alert('Erro ao enviar voto: ' + err.message);
     }
   }

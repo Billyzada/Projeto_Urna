@@ -12,13 +12,13 @@ db.serialize(() => {
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
 });
-
+console.log("hello world")
 export function insertVote(candidato, encrypted, hash) {
   db.run(
     'INSERT INTO votos (candidato, encrypted, hash) VALUES (?, ?, ?)',
     [candidato, encrypted, hash],
     (err) => {
-      if (err) console.error('❌ Erro ao salvar voto:', err);
+      if (err) console.error('Erro ao salvar voto:', err);
     }
   );
 }
